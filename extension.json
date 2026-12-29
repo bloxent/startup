@@ -1,0 +1,22 @@
+{
+  "id": "startup",
+  "name": "Startup",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "The start command in blocks. Each one says what it does and what is wrong with it. Try a change, and what worked comes back by itself.",
+  "provider": "Startup\\StartupProvider",
+  "autoload": { "Startup\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "startupx",
+    "screens": [
+      { "id": "main", "area": "server", "path": "start-command", "permission": ["startup.read"], "nav": { "label": "Start command", "icon": "toy-brick", "order": 72 }, "when": { "runtime": true } },
+      { "id": "admin", "area": "admin", "path": "startup", "nav": { "label": "Startup", "icon": "toy-brick", "group": "Servers", "order": 49 } }
+    ]
+  },
+  "keywords": ["startup", "command", "java", "flags", "variables"]
+}

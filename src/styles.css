@@ -1,0 +1,735 @@
+/* Your classes start with startupx: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(startupx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(startupx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel writes buttons, labels and titles in capitals. Ours are plain. */
+:is(.startupx-page, .startupx-ask, .startupx-near) :is(h1, h2, h3, p, span, div, label, legend, button, a, dt, dd),
+.startupx-title,
+[role='dialog'][data-startup] button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+:is(.startupx-page, .startupx-near, .startupx-ask) {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+.startupx-page > * + * {
+    margin-block-start: 20px;
+}
+.startupx-title {
+    display: block;
+}
+:is(.startupx-ask, .startupx-title)[dir='rtl'] {
+    text-align: right;
+}
+/* Every kind of field looks the same, on a card and in a dialog. */
+:is(.startupx-page, .startupx-ask) {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+.startupx-ask {
+    max-height: min(68vh, 720px);
+    overflow-y: auto;
+    padding: 2px;
+}
+.startupx-ask > * + * {
+    margin-block-start: 18px;
+}
+@media (min-width: 640px) {
+    .startupx-ask[data-wide] {
+        width: 38rem;
+        max-width: 100%;
+    }
+}
+/* The panel gives a number field two borders, one around the other. */
+:is(.startupx-page, .startupx-ask) [data-ui='number-input'][data-part='root'] {
+    border-width: 0;
+}
+/* The sign that closes a dialog stands free, without a tile. */
+[role='dialog'][data-startup] > div:last-child > button {
+    border-color: transparent;
+    background: transparent;
+}
+/* From right to left the title begins on the right, and the closing sign stands across from it. */
+[role='dialog'][data-startup] [data-part='heading'] {
+    flex: 1;
+    min-width: 0;
+}
+[role='dialog'][data-startup][data-startup='rtl'] [data-part='title'] {
+    padding-inline: 16px 0;
+    direction: ltr;
+}
+[role='dialog'][data-startup][data-startup='rtl'] > div:last-child {
+    right: auto;
+    left: 0;
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. */
+.startupx-quiet {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+    overflow-wrap: anywhere;
+}
+.startupx-wrong {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+.startupx-strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.startupx-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.startupx-wait {
+    padding-block: 40px;
+}
+.startupx-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 4px;
+    background: #3fb950;
+}
+.startupx-dot[data-tone='wait'] {
+    background: #d9a21b;
+}
+.startupx-dot[data-tone='bad'] {
+    background: #e5534b;
+}
+.startupx-dot[data-tone='quiet'] {
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    background: none;
+}
+
+/* Boxes */
+.startupx-box {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.startupx-box > * + * {
+    margin-block-start: 14px;
+}
+.startupx-box > :is(h2, h3) {
+    font-size: 16px;
+    font-weight: 600;
+}
+.startupx-empty {
+    padding-block: 34px;
+    text-align: center;
+}
+.startupx-empty > * + * {
+    margin-block-start: 8px;
+}
+.startupx-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+.startupx-line > * + *,
+.startupx-buttons > * + * {
+    margin-block-start: 0;
+}
+.startupx-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.startupx-stack > * + * {
+    margin-block-start: 16px;
+}
+/* Tabs */
+.startupx-tabs {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+}
+.startupx-tab {
+    flex: none;
+    min-height: 42px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.startupx-tab:hover,
+.startupx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.startupx-tab[aria-selected='true'] {
+    border-color: var(--primary);
+}
+.startupx-tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.startupx-count {
+    margin-inline-start: 6px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Fields */
+.startupx-field > .startupx-label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.startupx-field > :is(.startupx-quiet, .startupx-wrong) {
+    margin-block-start: 6px;
+    font-size: 13px;
+}
+.startupx-fields {
+    display: grid;
+    gap: 14px;
+}
+@media (min-width: 560px) {
+    .startupx-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .startupx-fields[data-three] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.startupx-tick {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding-block: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+.startupx-tick > :first-child {
+    margin-block-start: 3px;
+}
+.startupx-tick > span:last-child {
+    min-width: 0;
+    flex: 1;
+}
+.startupx-choices {
+    display: grid;
+    gap: 8px;
+}
+@media (min-width: 520px) {
+    .startupx-choices[data-columns] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.startupx-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 120ms ease-out;
+}
+.startupx-choice:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.startupx-choice:active {
+    transform: scale(0.99);
+}
+.startupx-choice[data-on] {
+    border-color: var(--primary);
+}
+.startupx-choice:focus-within:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.startupx-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.startupx-fold > summary::-webkit-details-marker {
+    display: none;
+}
+.startupx-fold > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease-out;
+}
+.startupx-fold[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.startupx-fold > :not(summary) {
+    margin-block-start: 12px;
+}
+.startupx-fold > :not(summary, pre) > * + * {
+    margin-block-start: 16px;
+}
+.startupx-fields > *,
+.startupx-fold .startupx-fields > * {
+    margin-block-start: 0;
+}
+
+/* Lists */
+.startupx-link {
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.startupx-link:hover {
+    text-decoration: underline;
+}
+.startupx-save {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 5;
+}
+/* On a phone some menus have a bar of their own at the lower edge. */
+@media (max-width: 47.99rem) {
+    :root:has(#roost-menu) .startupx-save {
+        inset-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* The line on the page of a server and above the list of servers */
+.startupx-near {
+    margin-block-end: 16px;
+}
+/* On the panel's Startup page it stands outside of the page: as wide as that. */
+.startupx-near[data-outer] {
+    max-width: var(--layout-content-width, 1200px);
+    margin-inline: max(var(--layout-gutter, 1rem), (100% - var(--layout-content-width, 1200px)) / 2);
+    margin-block-start: var(--layout-page-spacing, 2rem);
+}
+.startupx-near .startupx-box {
+    padding: 12px 16px;
+    font-size: 14px;
+}
+.startupx-near .startupx-box + .startupx-box {
+    margin-block-start: 8px;
+}
+
+@media (pointer: coarse), (max-width: 47.99rem) {
+    :is(.startupx-page, .startupx-ask, .startupx-near) button:not([role='switch'], [role='checkbox']) {
+        min-height: 40px;
+    }
+}
+.startupx-in {
+    animation: startupx-in 180ms ease-out;
+}
+.startupx-in > * + * {
+    margin-block-start: 16px;
+}
+@keyframes startupx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+/* A question instead of the buttons, before something written is lost. */
+.startupx-leave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+}
+.startupx-leave > .startupx-buttons {
+    margin-inline-start: auto;
+}
+.startupx-block {
+    display: block;
+}
+
+/* Lists */
+.startupx-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    min-height: 56px;
+    padding-block: 10px;
+    font-size: 14px;
+}
+.startupx-list > li + li {
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.startupx-list.startupx-box {
+    padding-block: 4px;
+}
+.startupx-row > :first-child {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.startupx-row > :nth-child(2):not(:last-child) {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.startupx-list > * + *,
+.startupx-list .startupx-row {
+    margin-block-start: 0;
+}
+.startupx-row .startupx-quiet {
+    font-size: 13px;
+}
+.startupx-row .startupx-buttons {
+    gap: 8px 16px;
+}
+.startupx-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in oklab, var(--primary) 60%, var(--foreground));
+}
+.startupx-link:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.startupx-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+.startupx-who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.startupx-who > :last-child {
+    min-width: 0;
+}
+.startupx-sums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+}
+.startupx-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+form.startupx-tools {
+    justify-content: flex-start;
+}
+.startupx-tools > :is(input, :has(> input)) {
+    flex: 1 1 220px;
+    max-width: 380px;
+}
+.startupx-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.startupx-add > .startupx-field {
+    flex: 1 1 220px;
+}
+/* Beside the field, not beside its name above it. */
+.startupx-add > button {
+    align-self: flex-start;
+    margin-block-start: 27px;
+}
+.startupx-inside {
+    margin-block: 0 14px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+/* The command. It runs from left to right in every language. */
+.startupx-mono {
+    font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+}
+.startupx-whole {
+    display: inline-block;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    vertical-align: bottom;
+}
+.startupx-code {
+    max-height: 260px;
+    padding: 12px 14px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.startupx-log {
+    max-height: 380px;
+}
+/* However much changes: the question below it stays in sight. */
+.startupx-short {
+    max-height: min(260px, 28dvh);
+    overflow-y: auto;
+}
+@media (min-width: 640px) {
+    .startupx-variables .startupx-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 190px;
+    }
+    .startupx-variables .startupx-row > :nth-child(3) {
+        justify-self: end;
+    }
+}
+.startupx-command {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: left;
+}
+.startupx-command > * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.startupx-command > button {
+    min-height: 0;
+    border-radius: 4px;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color 140ms ease-out;
+}
+.startupx-command > button:is(:hover, [data-tone]) {
+    text-decoration-color: currentColor;
+}
+.startupx-command > button[data-tone] {
+    text-decoration-thickness: 2px;
+}
+.startupx-command > button[data-tone='wait'] {
+    text-decoration-color: #d9a21b;
+}
+.startupx-command > button[data-tone='bad'] {
+    text-decoration-color: #e5534b;
+}
+.startupx-command > button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.startupx-around {
+    color: color-mix(in srgb, var(--foreground) 66%, transparent);
+}
+@media (pointer: coarse), (max-width: 47.99rem) {
+    .startupx-page .startupx-command > button {
+        min-height: 28px;
+    }
+}
+
+/* One piece, in words */
+.startupx-zone {
+    margin-block-end: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.startupx-page section > h2,
+.startupx-page section > .startupx-line h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+.startupx-page section > * + * {
+    margin-block-start: 12px;
+}
+.startupx-page section > .startupx-zone + * {
+    margin-block-start: 0;
+}
+.startupx-blocks {
+    display: grid;
+    gap: 10px;
+}
+.startupx-block-card {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    scroll-margin-block: 90px;
+    transition: border-color 160ms ease-out;
+}
+.startupx-block-card > * + * {
+    margin-block-start: 8px;
+}
+.startupx-block-card[data-new] {
+    border-color: var(--primary);
+}
+.startupx-block-card[data-tone='wait'] {
+    border-color: #d9a21b;
+}
+.startupx-block-card[data-tone='bad'] {
+    border-color: #e5534b;
+}
+.startupx-block-card:focus-visible,
+.startupx-block-card:focus {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.startupx-block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+.startupx-block-head > :first-child {
+    min-width: 0;
+    font-weight: 600;
+}
+.startupx-block-head .startupx-quiet {
+    font-weight: 400;
+}
+.startupx-block-head > .startupx-buttons {
+    gap: 4px 16px;
+}
+.startupx-fixed {
+    font-size: 13px;
+}
+.startupx-values > li,
+.startupx-found > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+    font-size: 14px;
+}
+.startupx-found > li + li,
+.startupx-values > li + li {
+    margin-block-start: 6px;
+}
+.startupx-found > li > span {
+    flex: 1 1 240px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.startupx-found > li > .startupx-link {
+    flex: none;
+}
+.startupx-between {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: left;
+}
+.startupx-between > li {
+    padding-left: 18px;
+    overflow-wrap: anywhere;
+}
+.startupx-between > li::before {
+    display: inline-block;
+    width: 18px;
+    margin-left: -18px;
+    font-weight: 700;
+}
+.startupx-between > [data-tone='gone'] {
+    color: color-mix(in oklab, #e5534b 55%, var(--foreground));
+}
+.startupx-between > [data-tone='gone']::before {
+    content: '-';
+}
+.startupx-between > [data-tone='come'] {
+    color: color-mix(in oklab, #3fb950 55%, var(--foreground));
+}
+.startupx-between > [data-tone='come']::before {
+    content: '+';
+}
+.startupx-shelf {
+    display: grid;
+    gap: 8px;
+}
+.startupx-shelf .startupx-choice {
+    width: 100%;
+    flex-direction: column;
+    text-align: start;
+}
+.startupx-by {
+    margin-inline-start: 12px;
+}
+.startupx-now {
+    margin-inline-start: 12px;
+    font-weight: 400;
+}
+
+/* A trial that runs */
+.startupx-bar {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+.startupx-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--primary);
+    transform-origin: left;
+    transition: transform 900ms linear;
+}
+[dir='rtl'] .startupx-bar > span {
+    transform-origin: right;
+}
+.startupx-bar[data-up] > span {
+    background: #3fb950;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.startupx-page, .startupx-ask, .startupx-near) * {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* The panel draws the sign of a list on the right, in whatever direction it is read. */
+:is(.startupx-page, .startupx-ask)[dir='rtl'] [data-ui='select'][data-part='trigger'] {
+    right: auto;
+    left: 0;
+}
+:is(.startupx-page, .startupx-ask)[dir='rtl'] [data-ui='select'][data-part='input'] {
+    padding-inline: 0.75rem 2.5rem;
+}

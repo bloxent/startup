@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": "all",
+  "closing": "server",
+  "limits": {
+    "variables": { "type": "number", "min": 0, "max": 100, "default": 30, "unit": "", "none": 30 },
+    "trial": { "type": "switch", "default": true, "none": true }
+  }
+}

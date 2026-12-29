@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kinds": [
+    { "id": "trial_good", "group": "servers", "for": ["person", "event"], "on": true, "mail": true },
+    { "id": "trial_back", "group": "servers", "for": ["person", "event"], "on": true, "mail": true },
+    { "id": "saved", "group": "servers", "for": ["event"], "on": false, "mail": false },
+    { "id": "original", "group": "servers", "for": ["event"], "on": false, "mail": false }
+  ]
+}
